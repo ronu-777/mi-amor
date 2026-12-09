@@ -1,0 +1,58 @@
+// Replace this single value to update both the Spotify button and generated QR code.
+export const SPOTIFY_PLAYLIST_URL =
+  "https://open.spotify.com/playlist/4hsKInS8RdQVi9zDqpNi7a?si=WxsVkew6SEOhzKYPc9xFKg&utm_source=copy-link&pt=809d449f97a5b77eadc19a75ecd21c26&pi=tYCP4qpoRJ2e-";
+
+export function isSpotifyPlaylistConfigured(url: string): boolean {
+  return /^https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+(?:\?.*)?$/.test(url);
+}
+
+export const LETTER_PARAGRAPHS = [
+  "For a long time, I felt like something was missing, and honestly, I didn't even care about it.",
+  "I wasn't really looking for anything, and I'd almost forgotten what it felt like to genuinely look forward to something.",
+  "And then you happened.",
+  "You didn't magically fix everything, and I don't expect you to.",
+  "But somehow, you made me feel things I'd stopped feeling.",
+  "You brought back a little spark I didn't even realise I'd missed.",
+  "For the first time in these 20 years, I found myself doing something I had rarely done before.",
+  "I listened to my heart.",
+  "You see, I've always been someone who thinks with his brain. Almost every decision I've made, every plan I've created, every step I've taken has been guided by logic.",
+  "But after you came into my life, something changed.",
+  "At first, I kept questioning myself.",
+  '"Is this even real?"',
+  '"Why am I feeling all these emotions?"',
+  '"Why am I suddenly thinking about someone so much when I\'ve always prioritised my future?"',
+  "My brain had always told me that I could sacrifice anything and everything for my future.",
+  "But then, for the first time, my heart spoke.",
+  "It said:",
+  '"Ronu Boi, go for her. She\'s the one. She\'s that missing little fragment you didn\'t even know your life was missing."',
+  "And perhaps the biggest thing it taught me was that I didn't have to choose between my future and you.",
+  "I could build my future WITH you.",
+  "I could work towards everything I've ever dreamed of while building something beautiful with you. We could nurture each other's hearts, support each other's dreams and grow together.",
+  "I didn't have to leave someone behind to become the person I wanted to be.",
+  "I could have you beside me while becoming that person.",
+  "And there's something else I want you to know.",
+  "I've built my walls so high for everyone, but I really want you to be in my walls, close to me, where I can show you the parts of me I don't show to everyone.",
+  "Loving you has felt like peace. And honestly, that's all I've ever really wished for.",
+  "And so, I listened to my heart.",
+  "I realised how much I love you. How much I care about you. How much I adore those bubbly eyes, your voice, your little quirks, your personality and every little thing that makes you YOU.",
+  "I love you for everything you are.",
+  "And there's so much I want to do with you.",
+  "I really want to spend my life with you.",
+  "I want to build my life with you.",
+  "I want to give my all to you, while growing alongside you.",
+  "I want to take you on all those trips I've planned for myself.",
+  "I want all the random side quests, silly moments, long conversations and all the little things in between.",
+  "I don't just want to share the extraordinary moments with you.",
+  "I want the ordinary ones too.",
+  "I want to experience life with you.",
+  "I want to keep choosing you, keep growing with you and keep falling in love with you, over and over again.",
+  "I LOVE YOU.",
+  "I LOVE YOU A LOT.",
+  "And I hope we get to make a lifetime of beautiful memories together.",
+  "So...",
+  "Will you be my other half?",
+  "Not just for today.",
+  "Not just for tomorrow.",
+  "But for all the tomorrows after that.",
+  "Forever?",
+] as const;
