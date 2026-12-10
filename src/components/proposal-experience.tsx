@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
 import { Flower2, Gift, Heart, Music2, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import playlistCover from "@/assets/playlist-cover.jpg.asset.json";
-import lilyBouquet from "@/assets/lily-bouquet.jpg";
+import roseBouquetSticker from "@/assets/rose-bouquet-sticker-transparent.png.asset.json";
+import nightCityBackground from "@/assets/night-city-letter.jpg.asset.json";
 import {
   isSpotifyPlaylistConfigured,
   LETTER_PARAGRAPHS,
@@ -13,40 +13,23 @@ import {
 import { transitionProposalStage, type ProposalStage } from "@/lib/proposal-flow";
 
 const petals = Array.from({ length: 12 }, (_, index) => index + 1);
+const highlightedParagraphs = new Set([
+  "And then you happened.",
+  "I listened to my heart.",
+  "I LOVE YOU.",
+  "I LOVE YOU A LOT.",
+  "Forever?",
+]);
 
 export function ProposalExperience() {
   const [stage, setStage] = useState<ProposalStage>("opening");
   const [answer, setAnswer] = useState<"not-yet" | null>(null);
   const [giftOpening, setGiftOpening] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
-  const [qrCode, setQrCode] = useState<string | null>(null);
-  const [qrCodeFailed, setQrCodeFailed] = useState(false);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const previousStage = useRef<ProposalStage>("opening");
   const revealTimer = useRef<number | null>(null);
   const hasPlaylist = isSpotifyPlaylistConfigured(SPOTIFY_PLAYLIST_URL);
-
-  useEffect(() => {
-    let active = true;
-
-    if (hasPlaylist) {
-      void QRCode.toDataURL(SPOTIFY_PLAYLIST_URL, {
-        width: 256,
-        margin: 1,
-        errorCorrectionLevel: "H",
-      })
-        .then((dataUrl) => {
-          if (active) setQrCode(dataUrl);
-        })
-        .catch(() => {
-          if (active) setQrCodeFailed(true);
-        });
-    }
-
-    return () => {
-      active = false;
-    };
-  }, [hasPlaylist]);
 
   useEffect(() => {
     if (previousStage.current === stage) return;
@@ -94,6 +77,12 @@ export function ProposalExperience() {
         <div className="starlight" />
       </div>
 
+      {stage === "letter" && (
+        <div className="letter-backdrop" aria-hidden="true">
+          <img src={nightCityBackground.url} alt="" />
+        </div>
+      )}
+
       {celebrating && stage === "gift" && (
         <div className="petal-shower" aria-hidden="true">
           {petals.map((petal) => (
@@ -116,7 +105,7 @@ export function ProposalExperience() {
           </div>
 
           <div className="bouquet-wrap" aria-hidden="true">
-            <img className="bouquet-image" src={lilyBouquet} alt="" />
+            <img className="bouquet-image" src={roseBouquetSticker.url} alt="" />
           </div>
 
           <Button className="garden-button opening-button" onClick={openLetter}>
@@ -145,7 +134,13 @@ export function ProposalExperience() {
             <div className="letter-copy">
               {LETTER_PARAGRAPHS.map((paragraph, index) => (
                 <p
-                  className={paragraph.startsWith('"') ? "letter-quote" : undefined}
+                  className={
+                    paragraph.startsWith('"')
+                      ? "letter-quote"
+                      : highlightedParagraphs.has(paragraph)
+                        ? "letter-highlight"
+                        : undefined
+                  }
                   key={`${index}-${paragraph}`}
                 >
                   {paragraph}
@@ -243,24 +238,6 @@ export function ProposalExperience() {
                     </a>
                   </Button>
 
-                  <div className="qr-area">
-                    {qrCode ? (
-                      <div className="qr-frame">
-                        <img src={qrCode} alt="QR code linking to the same Spotify playlist" />
-                      </div>
-                    ) : qrCodeFailed ? (
-                      <p className="qr-message" role="status">
-                        The playlist code couldn't be prepared. You can still open the playlist above.
-                      </p>
-                    ) : (
-                      <div className="qr-placeholder" role="status">
-                        <span className="qr-placeholder-mark" aria-hidden="true">
-                          ♡
-                        </span>
-                      </div>
-                    )}
-                    <p className="qr-caption">or scan to listen</p>
-                  </div>
                 </>
               ) : (
                 <div className="playlist-not-configured" role="status">
