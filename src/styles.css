@@ -205,6 +205,74 @@
   background-image: radial-gradient(ellipse at 50% 38%, color-mix(in oklch, var(--blush) 10%, transparent), transparent 54%);
 }
 
+.opening-starfield,
+.playlist-hearts {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.opening-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 8px color-mix(in oklch, var(--blush) 82%, transparent);
+  animation: star-twinkle 3.8s ease-in-out infinite alternate;
+}
+
+.opening-star::before,
+.opening-star::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: color-mix(in oklch, var(--cream) 78%, transparent);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.opening-star::before {
+  width: 1px;
+  height: 10px;
+}
+
+.opening-star::after {
+  width: 10px;
+  height: 1px;
+}
+
+.opening-star-1 { top: 14%; left: 12%; animation-delay: -1.2s; }
+.opening-star-2 { top: 23%; left: 82%; animation-delay: -2.5s; }
+.opening-star-3 { top: 37%; left: 7%; animation-delay: -0.5s; }
+.opening-star-4 { top: 45%; left: 91%; animation-delay: -1.8s; }
+.opening-star-5 { top: 57%; left: 17%; animation-delay: -3.1s; }
+.opening-star-6 { top: 64%; left: 86%; animation-delay: -0.9s; }
+.opening-star-7 { top: 76%; left: 9%; animation-delay: -2s; }
+.opening-star-8 { top: 84%; left: 79%; animation-delay: -1.5s; }
+.opening-star-9 { top: 10%; left: 57%; animation-delay: -2.8s; }
+.opening-star-10 { top: 72%; left: 52%; animation-delay: -0.7s; }
+
+.glow-heart {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: var(--blush);
+  fill: color-mix(in oklch, var(--blush) 18%, transparent);
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 8px color-mix(in oklch, var(--blush) 62%, transparent));
+  animation: heart-glow 3.6s ease-in-out infinite alternate;
+}
+
+.glow-heart-1 { top: 19%; left: 8%; animation-delay: -1s; }
+.glow-heart-2 { top: 32%; right: 9%; width: 18px; height: 18px; animation-delay: -2.4s; }
+.glow-heart-3 { top: 73%; left: 3%; width: 17px; height: 17px; animation-delay: -0.4s; }
+.glow-heart-4 { right: 12%; bottom: 17%; animation-delay: -1.7s; }
+.glow-heart-5 { top: 11%; right: 33%; width: 16px; height: 16px; animation-delay: -2.8s; }
+.glow-heart-6 { bottom: 9%; left: 38%; width: 16px; height: 16px; animation-delay: -0.8s; }
+
 .opening-screen,
 .gift-scene,
 .playlist-scene {
@@ -351,8 +419,8 @@
   padding: 48px 66px 54px;
   border: 1px solid color-mix(in oklch, var(--blush) 48%, transparent);
   border-radius: 3px;
-  background: color-mix(in oklch, var(--night) 72%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in oklch, var(--night) 56%, transparent);
+  backdrop-filter: blur(3px);
   box-shadow: var(--shadow-night);
   color: var(--soft-white);
 }
@@ -800,6 +868,16 @@
 @keyframes star-breathe {
   from { opacity: 0.48; }
   to { opacity: 0.8; }
+}
+
+@keyframes star-twinkle {
+  from { opacity: 0.36; transform: scale(0.7); }
+  to { opacity: 0.95; transform: scale(1.1); }
+}
+
+@keyframes heart-glow {
+  from { opacity: 0.36; transform: translateY(2px) scale(0.92); }
+  to { opacity: 0.88; transform: translateY(-3px) scale(1.08); }
 }
 
 @keyframes petal-fall {

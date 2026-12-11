@@ -13,6 +13,8 @@ import {
 import { transitionProposalStage, type ProposalStage } from "@/lib/proposal-flow";
 
 const petals = Array.from({ length: 12 }, (_, index) => index + 1);
+const openingStars = Array.from({ length: 10 }, (_, index) => index + 1);
+const playlistHearts = Array.from({ length: 6 }, (_, index) => index + 1);
 const highlightedParagraphs = new Set([
   "And then you happened.",
   "I listened to my heart.",
@@ -77,6 +79,14 @@ export function ProposalExperience() {
         <div className="starlight" />
       </div>
 
+      {stage === "opening" && (
+        <div className="opening-starfield" aria-hidden="true">
+          {openingStars.map((star) => (
+            <span className={`opening-star opening-star-${star}`} key={star} />
+          ))}
+        </div>
+      )}
+
       {stage === "letter" && (
         <div className="letter-backdrop" aria-hidden="true">
           <img src={nightCityBackground.url} alt="" />
@@ -87,6 +97,14 @@ export function ProposalExperience() {
         <div className="petal-shower" aria-hidden="true">
           {petals.map((petal) => (
             <span className={`falling-petal petal-${petal}`} key={petal} />
+          ))}
+        </div>
+      )}
+
+      {stage === "playlist" && (
+        <div className="playlist-hearts" aria-hidden="true">
+          {playlistHearts.map((heart) => (
+            <Heart className={`glow-heart glow-heart-${heart}`} key={heart} />
           ))}
         </div>
       )}
@@ -214,12 +232,12 @@ export function ProposalExperience() {
       )}
 
       {stage === "playlist" && (
-        <section className="playlist-scene stage-enter" aria-labelledby="playlist-heading">
-          <p className="playlist-eyebrow">your little gift</p>
-          <h1 id="playlist-heading" ref={headingRef} tabIndex={-1}>
-            your playlist
-          </h1>
-
+        <section
+          className="playlist-scene stage-enter"
+          aria-label="Playlist gift"
+          ref={headingRef}
+          tabIndex={-1}
+        >
           <div className="playlist-layout">
             <img
               className="playlist-cover"
@@ -247,7 +265,7 @@ export function ProposalExperience() {
             </div>
           </div>
 
-          <p className="playlist-note">44 songs. A little piece of me, and a little piece of you.</p>
+          <p className="playlist-note">A little piece of me, and a little piece of you.</p>
           <p className="playlist-signoff" aria-hidden="true">
             <Sparkles />
           </p>

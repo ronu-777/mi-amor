@@ -4,3 +4,6 @@
 - [x] Set the supplied night-city artwork behind the letter and refine its dark reading surface.
 - [x] Remove the QR code while preserving the Spotify button and proposal flow.
 - [x] Verify the desktop and mobile artwork, answer gates, gift opening, Spotify destination, and QR-free playlist.
+- [x] Remove the visible playlist heading and song count while keeping the personal note.
+- [x] Reveal more of the night-city art through the letter and add subtle stars/hearts to the opening and final screens.
+- [x] Verify the updated screens on mobile and desktop and run the relevant flow tests.
