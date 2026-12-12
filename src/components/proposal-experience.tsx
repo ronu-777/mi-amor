@@ -4,7 +4,7 @@ import { Flower2, Gift, Heart, Music2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import playlistCover from "@/assets/playlist-cover.jpg.asset.json";
 import roseBouquetSticker from "@/assets/rose-bouquet-sticker-transparent.png.asset.json";
-import nightCityBackground from "@/assets/night-city-letter.jpg.asset.json";
+import nightCityBackground from "@/assets/proposal-letter-background.jpg.asset.json";
 import {
   isSpotifyPlaylistConfigured,
   LETTER_PARAGRAPHS,
