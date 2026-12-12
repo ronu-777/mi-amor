@@ -18,7 +18,6 @@ jobs:
       - run: bun install
       - run: |
           sed -i 's#tanstackStart: {#nitro: false, vite: { base: "/mi-amor/" }, tanstackStart: { spa: { enabled: true },#' vite.config.ts
-          sed -i -E 's#/__l5e/assets-v1/[^/]+/#/mi-amor/#' src/assets/*.json
       - run: bun run build
       - run: |
           cp dist/client/_shell.html dist/client/index.html

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Flower2, Gift, Heart, Music2, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import playlistCover from "@/assets/playlist-cover.jpg.asset.json";
-import roseBouquetSticker from "@/assets/rose-bouquet-sticker-transparent.png.asset.json";
-import nightCityBackground from "@/assets/proposal-letter-background.jpg.asset.json";
+import playlistCover from "@/assets/playlist-cover.jpg";
+import roseBouquetSticker from "@/assets/rose-bouquet-sticker-transparent.png";
+import nightCityBackground from "@/assets/proposal-letter-background.jpg";
 import {
   isSpotifyPlaylistConfigured,
   LETTER_PARAGRAPHS,
@@ -89,7 +89,7 @@ export function ProposalExperience() {
 
       {stage === "letter" && (
         <div className="letter-backdrop" aria-hidden="true">
-          <img src={nightCityBackground.url} alt="" />
+          <img src={nightCityBackground} alt="" />
         </div>
       )}
 
@@ -123,7 +123,7 @@ export function ProposalExperience() {
           </div>
 
           <div className="bouquet-wrap" aria-hidden="true">
-            <img className="bouquet-image" src={roseBouquetSticker.url} alt="" />
+            <img className="bouquet-image" src={roseBouquetSticker} alt="" />
           </div>
 
           <Button className="garden-button opening-button" onClick={openLetter}>
@@ -241,7 +241,7 @@ export function ProposalExperience() {
           <div className="playlist-layout">
             <img
               className="playlist-cover"
-              src={playlistCover.url}
+              src={playlistCover}
               alt="The illustrated playlist cover you made for me"
             />
 
