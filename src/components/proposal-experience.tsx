@@ -31,6 +31,7 @@ export function ProposalExperience() {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const previousStage = useRef<ProposalStage>("opening");
   const revealTimer = useRef<number | null>(null);
+  const preloadedImages = useRef<HTMLImageElement[]>([]);
   const hasPlaylist = isSpotifyPlaylistConfigured(SPOTIFY_PLAYLIST_URL);
 
   useEffect(() => {
@@ -41,6 +42,17 @@ export function ProposalExperience() {
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     headingRef.current?.focus({ preventScroll: true });
   }, [stage]);
+
+  useEffect(() => {
+    const preloaded = [roseBouquetSticker, nightCityBackground, playlistCover].map((src) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.src = src;
+      image.decode?.().catch(() => undefined);
+      return image;
+    });
+    preloadedImages.current = preloaded;
+  }, []);
 
   useEffect(
     () => () => {
